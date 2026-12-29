@@ -16,11 +16,8 @@ import { GraphicsPage } from './pages/GraphicsPage'
 import { PhotographyPage } from './pages/PhotographyPage'
 import { PaintGraphitePage } from './pages/PaintGraphitePage'
 import { CeramicsPage } from './pages/CeramicsPage'
-import { CoRAPage } from './pages/CoRAPage'
-import { ShelflifePage } from './pages/ShelflifePage'
-import { ClothingLibraryPage } from './pages/ClothingLibraryPage'
-import { ARGalleryPage } from './pages/ARGalleryPage'
-import { HoosHousingPage } from './pages/HoosHousingPage'
+import { ProjectPage } from './pages/ProjectPage'
+import { projects } from './content/projects'
 import "./index.css"
 
 function App() {
@@ -43,11 +40,14 @@ function App() {
               <Route index element={<HomePage />} />
               <Route path="about" element={<AboutPage />} />
               <Route path="work" element={<ProjectsPage />} />
-              <Route path="work/cora" element={<CoRAPage />} />
-              <Route path="work/shelflife" element={<ShelflifePage />} />
-              <Route path="work/clothing-library" element={<ClothingLibraryPage />} />
-              <Route path="work/ar-gallery" element={<ARGalleryPage />} />
-              <Route path="work/hoos-housing" element={<HoosHousingPage />} />
+              {/* One page for each project in projects.js */}
+              {projects.map((project) => (
+                <Route
+                  key={project.slug}
+                  path={`work/${project.slug}`}
+                  element={<ProjectPage slug={project.slug} />}
+                />
+              ))}
               <Route path="art" element={<ArtPage />} />
               <Route path="art/digital-painting" element={<DigitalPaintingPage />} />
               <Route path="art/film-animation" element={<FilmAnimationPage />} />

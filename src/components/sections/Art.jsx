@@ -77,7 +77,7 @@ export const Art = () => {
                         <Link 
                             key={artwork.id}
                             to={artwork.link}
-                            className="group relative aspect-square overflow-hidden rounded-lg cursor-pointer transition-transform duration-300 hover:scale-105 block"
+                            className="group relative aspect-square overflow-hidden rounded-lg lg:cursor-pointer transition-transform duration-300 hover:scale-105 active:scale-105 touch-manipulation block"
                         >
                             {/* Image */}
                             <img 

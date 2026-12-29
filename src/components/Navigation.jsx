@@ -44,7 +44,7 @@ export const Navigation = () => {
                                     color: 'var(--text-nav)',
                                     background: 'none',
                                     border: 'none',
-                                    cursor: 'pointer'
+                                    cursor: window.innerWidth >= 1024 ? 'pointer' : 'default'
                                 }}
                                 onMouseEnter={(e) => e.target.style.color = 'var(--text-nav-hover)'}
                                 onMouseLeave={(e) => e.target.style.color = 'var(--text-nav)'}
