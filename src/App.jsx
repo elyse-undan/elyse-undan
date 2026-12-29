@@ -10,13 +10,9 @@ import { ProjectsPage } from './pages/ProjectsPage'
 import { ArtPage } from './pages/ArtPage'
 import { ContactPage } from './pages/ContactPage'
 import { NotFoundPage } from './pages/NotFoundPage'
-import { DigitalPaintingPage } from './pages/DigitalPaintingPage'
-import { FilmAnimationPage } from './pages/FilmAnimationPage'
-import { GraphicsPage } from './pages/GraphicsPage'
-import { PhotographyPage } from './pages/PhotographyPage'
-import { PaintGraphitePage } from './pages/PaintGraphitePage'
-import { CeramicsPage } from './pages/CeramicsPage'
 import { ProjectPage } from './pages/ProjectPage'
+import { ArtCategoryPage } from './pages/ArtCategoryPage'
+import { artCategories } from './content/art'
 import { projects } from './content/projects'
 import "./index.css"
 
@@ -49,12 +45,14 @@ function App() {
                 />
               ))}
               <Route path="art" element={<ArtPage />} />
-              <Route path="art/digital-painting" element={<DigitalPaintingPage />} />
-              <Route path="art/film-animation" element={<FilmAnimationPage />} />
-              <Route path="art/graphics" element={<GraphicsPage />} />
-              <Route path="art/photography" element={<PhotographyPage />} />
-              <Route path="art/paint-graphite" element={<PaintGraphitePage />} />
-              <Route path="art/ceramics" element={<CeramicsPage />} />
+              {/* One page for each art category in art.js */}
+              {artCategories.map((category) => (
+                <Route
+                  key={category.slug}
+                  path={`art/${category.slug}`}
+                  element={<ArtCategoryPage slug={category.slug} />}
+                />
+              ))}
               <Route path="contact" element={<ContactPage />} />
             </Route>
             <Route path="*" element={<NotFoundPage />} />

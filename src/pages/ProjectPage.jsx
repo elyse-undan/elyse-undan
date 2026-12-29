@@ -58,11 +58,11 @@ export const ProjectPage = ({ slug }) => {
                         Project Sections
                     </h4>
                     <div className="space-y-4">
-                        <button onClick={() => scrollToSection('overview')} className="block w-full text-left text-gray-700 hover:text-black active:text-black transition-colors py-2 touch-manipulation" style={{ fontFamily: 'Jeju Myeongjo' }}>
+                        <button onClick={() => scrollToSection('overview')} className="block w-full text-left text-gray-700 hover:text-black active:text-black transition-colors py-2 touch-manipulation" style={{ fontFamily: 'Site Serif, serif' }}>
                             Overview
                         </button>
                         {project.embed && (
-                            <button onClick={() => scrollToSection('presentation')} className="block w-full text-left text-gray-700 hover:text-black active:text-black transition-colors py-2 touch-manipulation" style={{ fontFamily: 'Jeju Myeongjo' }}>
+                            <button onClick={() => scrollToSection('presentation')} className="block w-full text-left text-gray-700 hover:text-black active:text-black transition-colors py-2 touch-manipulation" style={{ fontFamily: 'Site Serif, serif' }}>
                                 {project.embed.menuLabel}
                             </button>
                         )}
@@ -90,7 +90,7 @@ export const ProjectPage = ({ slug }) => {
                     <h1 className="text-4xl lg:text-6xl font-bold mb-4 text-black" style={{ fontFamily: 'Outfit' }}>
                         {project.title}
                     </h1>
-                    <p className="text-xl lg:text-2xl text-black/80 mb-6" style={{ fontFamily: 'Jeju Myeongjo' }}>
+                    <p className="text-xl lg:text-2xl text-black/80 mb-6" style={{ fontFamily: 'Site Serif, serif' }}>
                         {project.tagline}
                     </p>
                     {/* Buttons, only if this project has links */}
@@ -111,7 +111,7 @@ export const ProjectPage = ({ slug }) => {
                                 </h4>
                                 <div className="space-y-2">
                                     {project.team.map((name) => (
-                                        <p key={name} className="text-gray-800" style={{ fontFamily: 'Jeju Myeongjo' }}>
+                                        <p key={name} className="text-gray-800" style={{ fontFamily: 'Site Serif, serif' }}>
                                             {name}
                                         </p>
                                     ))}
@@ -123,7 +123,7 @@ export const ProjectPage = ({ slug }) => {
                                 <h4 className="text-lg font-bold mb-4 text-black" style={{ fontFamily: 'Outfit' }}>
                                     DURATION
                                 </h4>
-                                <p className="text-gray-800" style={{ fontFamily: 'Jeju Myeongjo' }}>
+                                <p className="text-gray-800" style={{ fontFamily: 'Site Serif, serif' }}>
                                     {project.duration}
                                 </p>
                             </div>
@@ -133,7 +133,7 @@ export const ProjectPage = ({ slug }) => {
                                 <h4 className="text-lg font-bold mb-4 text-black" style={{ fontFamily: 'Outfit' }}>
                                     WHAT I DID
                                 </h4>
-                                <p className="text-gray-800 leading-relaxed" style={{ fontFamily: 'Jeju Myeongjo' }}>
+                                <p className="text-gray-800 leading-relaxed" style={{ fontFamily: 'Site Serif, serif' }}>
                                     {project.role}
                                 </p>
                             </div>
@@ -143,7 +143,7 @@ export const ProjectPage = ({ slug }) => {
                                 <h4 className="text-lg font-bold mb-4 text-black" style={{ fontFamily: 'Outfit' }}>
                                     SKILLS
                                 </h4>
-                                <p className="text-gray-800" style={{ fontFamily: 'Jeju Myeongjo' }}>
+                                <p className="text-gray-800" style={{ fontFamily: 'Site Serif, serif' }}>
                                     {project.skills}
                                 </p>
                             </div>

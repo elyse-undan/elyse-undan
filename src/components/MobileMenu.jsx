@@ -1,7 +1,7 @@
-import { useEffect } from "react";
 import { Link } from "react-router-dom";
+import { menuLinks } from "../content/site";
 
-export const MobileMenu = ({menuOpen, setMenuOpen, isRouter = false}) => {
+export const MobileMenu = ({menuOpen, setMenuOpen}) => {
     
     return (
         <div className={`fixed top-0 left-0 w-full z-40 flex flex-col items-center justify-center 
@@ -17,101 +17,20 @@ export const MobileMenu = ({menuOpen, setMenuOpen, isRouter = false}) => {
                 &times;
             </button>
             
-            {isRouter ? (
-                <>
-                    <Link to="/"
-                        onClick={() => setMenuOpen(false)}
-                        className={`text-2xl font-semibold my-4 transform transition-transform duration-300
-                        ${menuOpen
-                            ? "translate-y-0 opacity-100"
-                            : "-translate-y-4 opacity-0"}`}
-                        style={{color: 'var(--text-nav)', fontFamily: 'Kabel, sans-serif'}}>  
-                            Home
-                    </Link>
-
-                    <Link to="/work" 
-                        onClick={() => setMenuOpen(false)}
-                        className={`text-2xl font-semibold my-4 transform transition-transform duration-300
-                        ${menuOpen
-                            ? "translate-y-0 opacity-100"
-                            : "-translate-y-4 opacity-0"}`}
-                        style={{color: 'var(--text-nav)', fontFamily: 'Kabel, sans-serif'}}>  
-                            Work
-                    </Link>
-
-                    <Link to="/about" 
-                        onClick={() => setMenuOpen(false)}
-                        className={`text-2xl font-semibold my-4 transform transition-transform duration-300
-                        ${menuOpen
-                            ? "translate-y-0 opacity-100"
-                            : "-translate-y-4 opacity-0"}`}
-                        style={{color: 'var(--text-nav)', fontFamily: 'Kabel, sans-serif'}}>  
-                            About
-                    </Link>
-
-                    <Link to="/art" 
-                        onClick={() => setMenuOpen(false)}
-                        className={`text-2xl font-semibold my-4 transform transition-transform duration-300
-                        ${menuOpen
-                            ? "translate-y-0 opacity-100"
-                            : "-translate-y-4 opacity-0"}`}
-                        style={{color: 'var(--text-nav)', fontFamily: 'Kabel, sans-serif'}}>  
-                            Art
-                    </Link>
-
-                    <Link to="/contact" 
-                        onClick={() => setMenuOpen(false)}
-                        className={`text-2xl font-semibold my-4 transform transition-transform duration-300
-                        ${menuOpen
-                            ? "translate-y-0 opacity-100"
-                            : "-translate-y-4 opacity-0"}`}
-                        style={{color: 'var(--text-nav)', fontFamily: 'Kabel, sans-serif'}}>  
-                            Contact
-                    </Link>
-                </>
-            ) : (
-                <>
-                    <a href="#home"
-                        onClick={() => setMenuOpen(false)}
-                        className={`text-2xl font-semibold my-4 transform transition-transform duration-300
-                        ${menuOpen
-                            ? "translate-y-0 opacity-100"
-                            : "-translate-y-4 opacity-0"}`}
-                        style={{color: 'var(--text-nav)', fontFamily: 'Kabel, sans-serif'}}>  
-                            Home
-                    </a>
-
-                    <a href="#about" 
-                        onClick={() => setMenuOpen(false)}
-                        className={`text-2xl font-semibold my-4 transform transition-transform duration-300
-                        ${menuOpen
-                            ? "translate-y-0 opacity-100"
-                            : "-translate-y-4 opacity-0"}`}
-                        style={{color: 'var(--text-nav)', fontFamily: 'Kabel, sans-serif'}}>  
-                            About
-                    </a>
-
-                    <a href="#projects" 
-                        onClick={() => setMenuOpen(false)}
-                        className={`text-2xl font-semibold my-4 transform transition-transform duration-300
-                        ${menuOpen
-                            ? "translate-y-0 opacity-100"
-                            : "-translate-y-4 opacity-0"}`}
-                        style={{color: 'var(--text-nav)', fontFamily: 'Kabel, sans-serif'}}>  
-                            Projects
-                    </a>
-
-                    <a href="#contact" 
-                        onClick={() => setMenuOpen(false)}
-                        className={`text-2xl font-semibold my-4 transform transition-transform duration-300
-                        ${menuOpen
-                            ? "translate-y-0 opacity-100"
-                            : "-translate-y-4 opacity-0"}`}
-                        style={{color: 'var(--text-nav)', fontFamily: 'Kabel, sans-serif'}}>  
-                            Contact
-                    </a>
-                </>
-            )}
+            {menuLinks.map((link) => (
+                <Link
+                    key={link.path}
+                    to={link.path}
+                    onClick={() => setMenuOpen(false)}
+                    className={`text-2xl font-semibold my-4 transform transition-transform duration-300
+                    ${menuOpen
+                        ? "translate-y-0 opacity-100"
+                        : "-translate-y-4 opacity-0"}`}
+                    style={{color: 'var(--text-nav)', fontFamily: 'Outfit, sans-serif'}}
+                >
+                    {link.label}
+                </Link>
+            ))}
         </div>
     );
 }

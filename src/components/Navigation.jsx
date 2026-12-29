@@ -1,6 +1,7 @@
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useState } from 'react';
 import { MobileMenu } from './MobileMenu';
+import { menuLinks } from '../content/site';
 
 export const Navigation = () => {
     const [menuOpen, setMenuOpen] = useState(false);
@@ -8,6 +9,20 @@ export const Navigation = () => {
     const navigate = useNavigate();
 
     const isActive = (path) => location.pathname === path;
+
+    // Work isn't its own page, so this jumps to the projects on the homepage
+    const goToWork = () => {
+        if (location.pathname === '/') {
+            // Already on home page, jump to work section
+            document.getElementById('work')?.scrollIntoView({ behavior: 'auto' });
+        } else {
+            // Navigate to home page, then jump to work section
+            navigate('/');
+            setTimeout(() => {
+                document.getElementById('work')?.scrollIntoView({ behavior: 'auto' });
+            }, 100);
+        }
+    };
 
     return (
         <>
@@ -22,92 +37,41 @@ export const Navigation = () => {
 
                         {/* Desktop Menu */}
                         <div className="hidden md:flex space-x-8">
-                            <Link 
-                                to="/" 
-                                className={`transition-colors font-medium ${
-                                    isActive('/') ? 'border-b-2' : ''
-                                }`}
-                                style={{
-                                    fontFamily: 'Outfit, sans-serif',
-                                    color: 'var(--text-nav)',
-                                    borderColor: isActive('/') ? 'var(--text-nav)' : 'transparent'
-                                }}
-                                onMouseEnter={(e) => e.target.style.color = 'var(--text-nav-hover)'}
-                                onMouseLeave={(e) => e.target.style.color = 'var(--text-nav)'}
-                            >
-                                Home
-                            </Link>
-                            <button 
-                                className="transition-colors font-medium"
-                                style={{
-                                    fontFamily: 'Outfit, sans-serif',
-                                    color: 'var(--text-nav)',
-                                    background: 'none',
-                                    border: 'none',
-                                    cursor: window.innerWidth >= 1024 ? 'pointer' : 'default'
-                                }}
-                                onMouseEnter={(e) => e.target.style.color = 'var(--text-nav-hover)'}
-                                onMouseLeave={(e) => e.target.style.color = 'var(--text-nav)'}
-                                onClick={() => {
-                                    if (location.pathname === '/') {
-                                        // Already on home page, jump to work section
-                                        document.getElementById('work')?.scrollIntoView({ behavior: 'auto' });
-                                    } else {
-                                        // Navigate to home page, then jump to work section
-                                        navigate('/');
-                                        setTimeout(() => {
-                                            document.getElementById('work')?.scrollIntoView({ behavior: 'auto' });
-                                        }, 100);
-                                    }
-                                }}
-                            >
-                                Work
-                            </button>
-                            <Link 
-                                to="/about" 
-                                className={`transition-colors font-medium ${
-                                    isActive('/about') ? 'border-b-2' : ''
-                                }`}
-                                style={{
-                                    fontFamily: 'Outfit, sans-serif',
-                                    color: 'var(--text-nav)',
-                                    borderColor: isActive('/about') ? 'var(--text-nav)' : 'transparent'
-                                }}
-                                onMouseEnter={(e) => e.target.style.color = 'var(--text-nav-hover)'}
-                                onMouseLeave={(e) => e.target.style.color = 'var(--text-nav)'}
-                            >
-                                About
-                            </Link>
-                            <Link 
-                                to="/art" 
-                                className={`transition-colors font-medium ${
-                                    isActive('/art') ? 'border-b-2' : ''
-                                }`}
-                                style={{
-                                    fontFamily: 'Outfit, sans-serif',
-                                    color: 'var(--text-nav)',
-                                    borderColor: isActive('/art') ? 'var(--text-nav)' : 'transparent'
-                                }}
-                                onMouseEnter={(e) => e.target.style.color = 'var(--text-nav-hover)'}
-                                onMouseLeave={(e) => e.target.style.color = 'var(--text-nav)'}
-                            >
-                                Art
-                            </Link>
-                            <Link 
-                                to="/contact" 
-                                className={`transition-colors font-medium ${
-                                    isActive('/contact') ? 'border-b-2' : ''
-                                }`}
-                                style={{
-                                    fontFamily: 'Outfit, sans-serif',
-                                    color: 'var(--text-nav)',
-                                    borderColor: isActive('/contact') ? 'var(--text-nav)' : 'transparent'
-                                }}
-                                onMouseEnter={(e) => e.target.style.color = 'var(--text-nav-hover)'}
-                                onMouseLeave={(e) => e.target.style.color = 'var(--text-nav)'}
-                            >
-                                Contact
-                            </Link>
+                            {menuLinks.map((link) => link.path === '/work' ? (
+                                <button 
+                                    key={link.path}
+                                    className="transition-colors font-medium"
+                                    style={{
+                                        fontFamily: 'Outfit, sans-serif',
+                                        color: 'var(--text-nav)',
+                                        background: 'none',
+                                        border: 'none',
+                                        cursor: window.innerWidth >= 1024 ? 'pointer' : 'default'
+                                    }}
+                                    onMouseEnter={(e) => e.target.style.color = 'var(--text-nav-hover)'}
+                                    onMouseLeave={(e) => e.target.style.color = 'var(--text-nav)'}
+                                    onClick={goToWork}
+                                >
+                                    {link.label}
+                                </button>
+                            ) : (
+                                <Link 
+                                    key={link.path}
+                                    to={link.path}
+                                    className={`transition-colors font-medium ${
+                                        isActive(link.path) ? 'border-b-2' : ''
+                                    }`}
+                                    style={{
+                                        fontFamily: 'Outfit, sans-serif',
+                                        color: 'var(--text-nav)',
+                                        borderColor: isActive(link.path) ? 'var(--text-nav)' : 'transparent'
+                                    }}
+                                    onMouseEnter={(e) => e.target.style.color = 'var(--text-nav-hover)'}
+                                    onMouseLeave={(e) => e.target.style.color = 'var(--text-nav)'}
+                                >
+                                    {link.label}
+                                </Link>
+                            ))}
                         </div>
 
                         {/* Mobile Menu Button */}
@@ -126,7 +90,7 @@ export const Navigation = () => {
             </nav>
 
             {/* Mobile Menu */}
-            <MobileMenu menuOpen={menuOpen} setMenuOpen={setMenuOpen} isRouter={true} />
+            <MobileMenu menuOpen={menuOpen} setMenuOpen={setMenuOpen} />
         </>
     );
 };

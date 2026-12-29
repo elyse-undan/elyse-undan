@@ -1,7 +1,4 @@
 @import "tailwindcss";
-@import url('https://fonts.googleapis.com/css2?family=Kabel:wght@400;500;600;700;800&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Jeju+Myeongjo:wght@400&display=swap');
 
 /* Beige and Black Color Palette */
 :root {
@@ -23,14 +20,15 @@
   --btn-secondary-hover-text: #F9F1E6;
 }
 
-/* Custom fonts */
+/* Site Serif: a small copy of Jeju Myeongjo with only Latin letters.
+   Its license, in public/fonts, must stay with it.
+   Outfit, the other font, is loaded in index.html. */
 @font-face {
-  font-family: 'Blonden';
-  src: url('/fonts/Blonden.woff2') format('woff2'),
-       url('/fonts/Blonden.woff') format('woff');
+  font-family: 'Site Serif';
+  src: url('/fonts/SiteSerif.woff2') format('woff2');
   font-weight: normal;
   font-style: normal;
-  font-display: swap; /* Optimize font loading */
+  font-display: swap; /* Show text right away while the font loads */
 }
 
 /* Performance optimizations */
@@ -64,15 +62,15 @@ h1, h2, h3, h4, h5, h6 {
   font-weight: 600;
 }
 
-/* Use Jeju Myeongjo for paragraphs and subtitle content */
+/* Use Site Serif for paragraphs and subtitle content */
 p {
-  font-family: 'Jeju Myeongjo', serif;
+  font-family: 'Site Serif', serif;
   font-weight: 400;
 }
 
-/* Subtitle headers with Jeju Myeongjo for animated text */
+/* Subtitle headers with Site Serif for animated text */
 .subtitle-text {
-  font-family: 'Jeju Myeongjo', serif;
+  font-family: 'Site Serif', serif;
   font-weight: 400;
 }
 
