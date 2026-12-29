@@ -1,7 +1,20 @@
 import { useState, useEffect } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
+import { email, socials } from '../content/site';
 
 export const Footer = () => {
     const [currentTime, setCurrentTime] = useState(new Date());
+    const location = useLocation();
+    const navigate = useNavigate();
+
+    // Open the Contact page, or scroll up to the form if it's already open
+    const goToContact = () => {
+        if (location.pathname === '/contact') {
+            document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else {
+            navigate('/contact');
+        }
+    };
 
     useEffect(() => {
         const timer = setInterval(() => {
@@ -27,16 +40,16 @@ export const Footer = () => {
                     
                     {/* Left Section - CTA and Email */}
                     <div className="lg:col-span-2">
-                        <h2 className="text-3xl lg:text-4xl font-bold mb-6" style={{fontFamily: 'Blonden, sans-serif'}}>
+                        <h2 className="text-3xl lg:text-4xl font-bold mb-6" style={{fontFamily: 'Outfit, sans-serif'}}>
                             Contact Me!
                         </h2>
                         
                         <div className="mb-8">
                             <a 
-                                href="mailto:elysedelrosario@gmail.com" 
+                                href={`mailto:${email}`} 
                                 className="inline-block px-6 py-3 border border-white rounded-full text-white hover:bg-white hover:text-black transition-all duration-300"
                             >
-                                elysedelrosario@gmail.com
+                                {email}
                             </a>
                         </div>
                         
@@ -50,16 +63,7 @@ export const Footer = () => {
                     {/* Right Section - Contact Button */}
                     <div className="flex justify-start lg:justify-end">
                         <button 
-                            onClick={() => {
-                                const contactSection = document.getElementById('contact');
-                                if (contactSection) {
-                                    const rect = contactSection.getBoundingClientRect();
-                                    // Only scroll if contact section is not already in view
-                                    if (rect.top < -100) {
-                                        contactSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                                    }
-                                }
-                            }}
+                            onClick={goToContact}
                             className="bg-white hover:bg-gray-100 text-black px-8 py-4 rounded-full text-lg font-medium transition-all duration-300 hover:scale-105"
                         >
                             Get in touch
@@ -73,7 +77,7 @@ export const Footer = () => {
                     {/* Version */}
                     <div>
                         <h4 className="text-gray-400 text-sm uppercase tracking-wider mb-2">Version</h4>
-                        <p className="text-white">2025 © Elyse Undan</p>
+                        <p className="text-white">{currentTime.getFullYear()} © Elyse Undan</p>
                     </div>
                     
                     {/* Timezone */}
@@ -88,22 +92,17 @@ export const Footer = () => {
                     <div>
                         <h4 className="text-gray-400 text-sm uppercase tracking-wider mb-2">Socials</h4>
                         <div className="flex space-x-4">
-                            <a 
-                                href="https://github.com/elyse-undan" 
-                                target="_blank" 
-                                rel="noopener noreferrer"
-                                className="text-white hover:text-gray-300 transition-colors"
-                            >
-                                Github
-                            </a>
-                            <a 
-                                href="https://www.linkedin.com/in/elyse-undan-8698702a3/" 
-                                target="_blank" 
-                                rel="noopener noreferrer"
-                                className="text-white hover:text-gray-300 transition-colors"
-                            >
-                                LinkedIn
-                            </a>
+                            {socials.map((social) => (
+                                <a 
+                                    key={social.url}
+                                    href={social.url}
+                                    target="_blank" 
+                                    rel="noopener noreferrer"
+                                    className="text-white hover:text-gray-300 transition-colors"
+                                >
+                                    {social.label}
+                                </a>
+                            ))}
                         </div>
                     </div>
                 </div>

@@ -1,7 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import { ProjectLinks } from '../components/ProjectLinks';
+import { projects } from '../content/projects';
 
-export const ARGalleryPage = () => {
+// The page for one project. The slug says which project from projects.js to show.
+export const ProjectPage = ({ slug }) => {
+    const project = projects.find((project) => project.slug === slug);
     const [sidebarOpen, setSidebarOpen] = useState(false);
 
     const toggleSidebar = () => {
@@ -54,17 +58,22 @@ export const ARGalleryPage = () => {
                         Project Sections
                     </h4>
                     <div className="space-y-4">
-                        <button onClick={() => scrollToSection('overview')} className="block w-full text-left text-gray-700 hover:text-black active:text-black transition-colors py-2 touch-manipulation" style={{ fontFamily: 'Jeju Myeongjo' }}>
+                        <button onClick={() => scrollToSection('overview')} className="block w-full text-left text-gray-700 hover:text-black active:text-black transition-colors py-2 touch-manipulation" style={{ fontFamily: 'Site Serif, serif' }}>
                             Overview
                         </button>
+                        {project.embed && (
+                            <button onClick={() => scrollToSection('presentation')} className="block w-full text-left text-gray-700 hover:text-black active:text-black transition-colors py-2 touch-manipulation" style={{ fontFamily: 'Site Serif, serif' }}>
+                                {project.embed.menuLabel}
+                            </button>
+                        )}
                     </div>
                 </div>
             </div>
 
             <div className="min-h-screen bg-white">
 
-            {/* Green Header Section */}
-            <div className="bg-green-300 px-4 py-16 lg:py-24" style={{backgroundColor: '#81C784'}}>
+            {/* Header Section */}
+            <div className="px-4 py-16 lg:py-24" style={{backgroundColor: project.headerColor}}>
                 <div className="container mx-auto max-w-6xl">
                     {/* Back Arrow */}
                     <Link to="/work" className="inline-flex items-center justify-center w-12 h-12 md:w-12 md:h-12 sm:w-14 sm:h-14 rounded-full border-2 border-black mb-8 hover:bg-black hover:text-white active:bg-black active:text-white transition-colors group touch-manipulation">
@@ -79,11 +88,13 @@ export const ARGalleryPage = () => {
                     </Link>
                     
                     <h1 className="text-4xl lg:text-6xl font-bold mb-4 text-black" style={{ fontFamily: 'Outfit' }}>
-                        AR Gallery App
+                        {project.title}
                     </h1>
-                    <p className="text-xl lg:text-2xl text-black/80 mb-6" style={{ fontFamily: 'Jeju Myeongjo' }}>
-                        Site-specific AR art installation for Le Yeux Du Monde gallery
+                    <p className="text-xl lg:text-2xl text-black/80 mb-6" style={{ fontFamily: 'Site Serif, serif' }}>
+                        {project.tagline}
                     </p>
+                    {/* Buttons, only if this project has links */}
+                    {project.links && <ProjectLinks links={project.links} />}
                 </div>
             </div>
 
@@ -99,9 +110,11 @@ export const ARGalleryPage = () => {
                                     TEAM
                                 </h4>
                                 <div className="space-y-2">
-                                    <p className="text-gray-800" style={{ fontFamily: 'Jeju Myeongjo' }}>
-                                        Elyse Undan
-                                    </p>
+                                    {project.team.map((name) => (
+                                        <p key={name} className="text-gray-800" style={{ fontFamily: 'Site Serif, serif' }}>
+                                            {name}
+                                        </p>
+                                    ))}
                                 </div>
                             </div>
 
@@ -110,8 +123,8 @@ export const ARGalleryPage = () => {
                                 <h4 className="text-lg font-bold mb-4 text-black" style={{ fontFamily: 'Outfit' }}>
                                     DURATION
                                 </h4>
-                                <p className="text-gray-800" style={{ fontFamily: 'Jeju Myeongjo' }}>
-                                    Fall 2024
+                                <p className="text-gray-800" style={{ fontFamily: 'Site Serif, serif' }}>
+                                    {project.duration}
                                 </p>
                             </div>
 
@@ -120,8 +133,8 @@ export const ARGalleryPage = () => {
                                 <h4 className="text-lg font-bold mb-4 text-black" style={{ fontFamily: 'Outfit' }}>
                                     WHAT I DID
                                 </h4>
-                                <p className="text-gray-800 leading-relaxed" style={{ fontFamily: 'Jeju Myeongjo' }}>
-                                    Designed a site-specific AR app as a playable art installation. Explored Unity and 3 SDKs to craft an AR user experience with 5 sculpted 3D models.
+                                <p className="text-gray-800 leading-relaxed" style={{ fontFamily: 'Site Serif, serif' }}>
+                                    {project.role}
                                 </p>
                             </div>
 
@@ -130,13 +143,33 @@ export const ARGalleryPage = () => {
                                 <h4 className="text-lg font-bold mb-4 text-black" style={{ fontFamily: 'Outfit' }}>
                                     SKILLS
                                 </h4>
-                                <p className="text-gray-800" style={{ fontFamily: 'Jeju Myeongjo' }}>
-                                    Unity / AR Development / 3D Modeling / Mobile App Development
+                                <p className="text-gray-800" style={{ fontFamily: 'Site Serif, serif' }}>
+                                    {project.skills}
                                 </p>
                             </div>
                         </div>
                     </div>
                 </section>
+
+                {/* Presentation or video, only if this project has one */}
+                {project.embed && (
+                    <section id="presentation" className="py-8 mb-16">
+                        <h3 className="text-3xl font-bold mb-8 text-black text-center" style={{ fontFamily: 'Outfit' }}>
+                            {project.embed.heading}
+                        </h3>
+                        <div className="w-full flex justify-center">
+                            <div className={`relative w-full ${project.embed.size === 'medium' ? 'max-w-4xl' : 'max-w-5xl'} bg-gray-100 rounded-xl overflow-hidden shadow-2xl`} style={{backgroundColor: project.embed.backgroundColor, paddingBottom: '56.25%'}}>
+                                <iframe 
+                                    src={project.embed.url}
+                                    className="absolute top-0 left-0 w-full h-full border-0"
+                                    allowFullScreen={true}
+                                    title={project.embed.title}
+                                    allow={project.embed.allow}
+                                />
+                            </div>
+                        </div>
+                    </section>
+                )}
             </div>
             </div>
         </>

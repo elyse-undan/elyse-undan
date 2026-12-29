@@ -102,7 +102,7 @@ export const Home = () => {
                 
                 {/* Animated subtitle */}
                 <div 
-                    className="subtitle-text text-lg sm:text-xl md:text-2xl mb-8 sm:mb-12 min-h-[2.5rem] sm:min-h-[3rem] flex items-center justify-center cursor-pointer transition-colors px-4"
+                    className="subtitle-text text-lg sm:text-xl md:text-2xl mb-8 sm:mb-12 min-h-[2.5rem] sm:min-h-[3rem] flex items-center justify-center lg:cursor-pointer transition-colors px-4"
                     style={{color: 'var(--text-body)'}}
                     onMouseEnter={handleMouseEnter}
                 >
